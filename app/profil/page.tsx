@@ -2,8 +2,8 @@
 import { useState } from "react";
 import { btn, State } from "@/components/ui";
 import { supabase, useUser } from "@/lib/supabase";
-
-const field = "w-full rounded-md border-2 border-current bg-transparent px-3 py-2";
+import ProfileCard from "@/components/profile-card";
+import { Account, Activity, field, Preferences } from "@/components/profile-tools";
 
 export default function Profile() {
   const user = useUser();
@@ -32,11 +32,7 @@ export default function Profile() {
   return (
     <div className="mx-auto flex max-w-xs flex-col items-center gap-3 py-12 text-center">
       {user ? (
-        <>
-          <h1 className="text-2xl font-black">Profil</h1>
-          <p>{user.email}</p>
-          <button className={btn} onClick={() => supabase()?.auth.signOut()}>Keluar</button>
-        </>
+        <ProfileCard key={user.id} user={user} />
       ) : (
         <>
           <h1 className="text-2xl font-black">{isNew ? "Daftar akun" : "Masuk"}</h1>
@@ -51,6 +47,9 @@ export default function Profile() {
         </>
       )}
       {message && <p role="alert">{message}</p>}
+      <Activity />
+      <Preferences />
+      {user && <Account key={user.id} user={user} />}
       <p className="text-xs opacity-70">Setelah masuk, bookmark dan riwayat baca disinkronkan ke akunmu.</p>
     </div>
   );
